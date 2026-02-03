@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
+import Sidebar from "../components/Sidebar";
 
 export default function Layout() {
   const location = useLocation();

@@ -46,8 +46,24 @@ export default function Overview() {
     setPageSize(5);
   }
 
+  function getField(fields, idx) {
+    const v = fields?.[idx];
+    return v && v.trim() !== "" ? v : "No Data";
+  }
+
+  const columns = [
+    { label: "VAN ID", value: (r) => getField(r.fields, 0) },
+    { label: "Material", value: (r) => getField(r.fields, 17) },
+    { label: "Carrier", value: (r) => getField(r.fields, 4) },
+    { label: "Tracking Number", value: (r) => getField(r.fields, 7) },
+    { label: "Line", value: (r) => getField(r.fields, 13) },
+    { label: "Quantity", value: (r) => getField(r.fields, 32) },
+    { label: "Invoice Number", value: (r) => getField(r.fields, 18) },
+    { label: "Arrival Date", value: (r) => getField(r.fields, 10) },
+  ];
+
   return (
-    <div>
+    <div className="pageShell">
       {/* Header */}
       <div className="topbar">
         <div>
@@ -63,7 +79,6 @@ export default function Overview() {
           <span className="badge">PageSize: {pageSize}</span>
         </div>
       </div>
-
       {/* Flash message */}
       {flash && (
         <div
@@ -76,7 +91,6 @@ export default function Overview() {
           ✅ {flash}
         </div>
       )}
-
       {/* Controls */}
       <div className="card" style={{ marginBottom: 12 }}>
         <div className="actions">
@@ -90,6 +104,8 @@ export default function Overview() {
               className="input"
               type="number"
               min="1"
+              max="100"
+              step="1"
               value={pageSize}
               onChange={(e) => setPageSize(Number(e.target.value) || 5)}
               style={{ width: 90 }}
@@ -102,31 +118,43 @@ export default function Overview() {
         </div>
 
         {error && (
-          <div style={{ color: "#ff5c5c", marginTop: 10 }}>{error}</div>
+          <div style={{ color: "var(--danger)", marginTop: 10 }}>{error}</div>
         )}
       </div>
+      {/* Table */}{" "}
+      <div className="card tableCard">
+        <div className="tableHeader">
+          <div className="kpi">
+            <span className="badge">Total: {total}</span>
+            <span className="badge">
+              Page: {page}/{pages}
+            </span>
+            <span className="badge">PageSize: {pageSize}</span>
+          </div>
+        </div>
 
-      {/* Table */}
-      <div className="card">
-        <div className="tableWrap">
+        <div className="tableBody">
           <table className="table">
             <thead>
               <tr>
-                <th>Source file</th>
-                <th>Line</th>
-                <th>Doc key</th>
-                <th>Imported at</th>
+                {columns.map((c) => (
+                  <th key={c.label}>{c.label}</th>
+                ))}
               </tr>
             </thead>
 
             <tbody>
-              {items.length === 0 && (
-                <tr>
-                  <td colSpan={4} className="sub" style={{ padding: 14 }}>
-                    No data
-                  </td>
+              {items.map((r) => (
+                <tr
+                  key={r._id}
+                  className="row"
+                  onClick={() => onRowClick(r._id)}
+                >
+                  {columns.map((c) => (
+                    <td key={c.label}>{c.value(r)}</td>
+                  ))}
                 </tr>
-              )}
+              ))}
 
               {items.map((r) => (
                 <tr
@@ -148,13 +176,12 @@ export default function Overview() {
           </table>
         </div>
 
-        {/* Pagination */}
         <div
           style={{
             display: "flex",
-            gap: 10,
+            gap: 12,
             justifyContent: "flex-end",
-            marginTop: 12,
+            padding: 16,
           }}
         >
           <button
