@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
+import Sidebar from "../components/SSSidebar";
 
 export default function Layout() {
   const location = useLocation();
@@ -30,10 +30,11 @@ export default function Layout() {
 
         <nav style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <Link to="/" style={linkStyle(location.pathname === "/")}>
-            Overview
+            <img src="/menu.png" alt="" className="navIcon" /> Overview
           </Link>
           <Link to="/upload" style={linkStyle(location.pathname === "/upload")}>
-            Upload
+            <img src="/upload.png" className="navIcon" alt="" />
+            <span>Upload </span>
           </Link>
         </nav>
       </aside>

@@ -196,7 +196,6 @@ a {
 }
 
 .sidebar {
-  position: fixed;
   left: 0;
   top: 0;
   height: 100vh;
@@ -257,4 +256,149 @@ a {
 
 .sidebarPad {
   height: 24px;
+}
+
+.centerWrap {
+  min-height: calc(100vh - 32px);
+  display: grid;
+  place-items: start center; /* vrh + centar */
+  padding-top: 40px;
+}
+
+.uploadCard {
+  position: relative;
+  width: 560px;
+  max-width: 92vw;
+  padding: 20px 20px 18px;
+}
+
+.closeX {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+.closeX:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dropzone {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  height: 180px;
+  border: 2px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(79, 140, 255, 0.08);
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+  margin: 10px 0 14px;
+}
+
+.dropzone.dragging {
+  background: rgba(79, 140, 255, 0.16);
+  border-color: var(--accent);
+  transform: scale(1.01);
+}
+
+.dzIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dzIcon img {
+  width: 80px;
+  height: 80px;
+  opacity: 0.9;
+  object-fit: contain;
+}
+
+.dzText {
+  font-size: 13px;
+  opacity: 0.9;
+}
+.linkish {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.fileList {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fileItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.fileMeta {
+  display: grid;
+  gap: 2px;
+}
+.fileName {
+  font-size: 14px;
+  font-weight: 600;
+}
+.fileSize {
+  font-size: 12px;
+}
+
+.removeBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.removeBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #4f8cff; /* plava boja za tekst */
 }
