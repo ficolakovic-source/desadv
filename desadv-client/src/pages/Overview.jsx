@@ -48,7 +48,13 @@ export default function Overview() {
 
   function getField(fields, idx) {
     const v = fields?.[idx];
-    return v && v.trim() !== "" ? v : "No Data";
+
+    if (v === null || v === undefined)
+      return <span className="no-data">No Data</span>;
+    if (typeof v === "string" && v.trim() === "")
+      return <span className="no-data">No Data</span>;
+
+    return String(v);
   }
 
   const columns = [
@@ -153,23 +159,6 @@ export default function Overview() {
                   {columns.map((c) => (
                     <td key={c.label}>{c.value(r)}</td>
                   ))}
-                </tr>
-              ))}
-
-              {items.map((r) => (
-                <tr
-                  key={r._id}
-                  className="row"
-                  onClick={() => onRowClick(r._id)}
-                >
-                  <td>{r.sourceFile || "-"}</td>
-                  <td>{r.lineNo || "-"}</td>
-                  <td>{r.docKey || "-"}</td>
-                  <td>
-                    {r.importedAt
-                      ? new Date(r.importedAt).toLocaleString()
-                      : "-"}
-                  </td>
                 </tr>
               ))}
             </tbody>

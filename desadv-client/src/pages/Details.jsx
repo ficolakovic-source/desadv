@@ -31,58 +31,86 @@ export default function Details() {
   if (error) return <div style={{ padding: 20, color: "red" }}>{error}</div>;
   if (!record) return null;
 
+  function getField(fields, idx) {
+    const v = fields?.[idx];
+    if (v === null || v === undefined)
+      return <span className="no-data">No Data</span>;
+
+    const s = String(v).trim();
+    if (
+      s === "" ||
+      s === "-" ||
+      s.toLowerCase() === "n/a" ||
+      s.toLowerCase() === "no data"
+    ) {
+      return <span className="no-data">No Data</span>;
+    }
+    return s;
+  }
+
   return (
-    <div style={{ padding: 20 }}>
-      <Link to="/">← Back to Overview</Link>
+    <div className="pageShell">
+      <div className="topbar">
+        <div>
+          <div className="h1">Details</div>
+          <div className="sub">Record information</div>
+        </div>
 
-      <h2 style={{ marginTop: 10 }}>Details</h2>
+        <Link className="btn secondary" to="/">
+          ← Back
+        </Link>
+      </div>
 
-      <div style={{ marginBottom: 12 }}>
-        <strong>Source file:</strong> {record.sourceFile}
+      <div className="card" style={{ marginBottom: 12 }}>
+        <strong>Source file:</strong> {record.sourceFile || "-"}
         <br />
-        <strong>Line:</strong> {record.lineNo}
+        <strong>Line:</strong> {record.lineNo || "-"}
         <br />
-        <strong>Doc key:</strong> {record.docKey}
+        <strong>Doc key:</strong> {record.docKey || "-"}
         <br />
       </div>
 
-      <pre
-        style={{
-          background: "#f5f5f5",
-          padding: 10,
-          maxHeight: 300,
-          overflow: "auto",
-        }}
-      >
-        {record.raw}
-      </pre>
-      <h3>Fields analysis</h3>
+      <div className="card">
+        <div className="details-grid">
+          <div className="details-item">
+            <div className="details-label">VAN ID</div>
+            <div className="details-value">{getField(record.fields, 0)}</div>
+          </div>
 
-      <div style={{ display: "flex", gap: 40 }}>
-        <div>
-          <h4 style={{ color: "green" }}>Filled</h4>
-          <ul>
-            {record.fields
-              .map((v, i) => ({ value: v, index: i }))
-              .filter((f) => f.value && f.value.trim() !== "")
-              .map((f) => (
-                <li key={f.index}>
-                  [{f.index}] {f.value}
-                </li>
-              ))}
-          </ul>
-        </div>
+          <div className="details-item">
+            <div className="details-label">Material</div>
+            <div className="details-value">{getField(record.fields, 17)}</div>
+          </div>
 
-        <div>
-          <h4 style={{ color: "red" }}>Missing</h4>
-          <ul>
-            {record.fields
-              .map((v, i) => ({ value: v, index: i }))
-              .filter((f) => !f.value || f.value.trim() === "")
-              .map((f) => (
-                <li key={f.index}>[{f.index}]</li>
-              ))}
-          </ul>
+          <div className="details-item">
+            <div className="details-label">Carrier</div>
+            <div className="details-value">{getField(record.fields, 4)}</div>
+          </div>
+
+          <div className="details-item">
+            <div className="details-label">Tracking Number</div>
+            <div className="details-value">{getField(record.fields, 7)}</div>
+          </div>
+
+          <div className="details-item">
+            <div className="details-label">Line</div>
+            <div className="details-value">{getField(record.fields, 13)}</div>
+          </div>
+
+          <div className="details-item">
+            <div className="details-label">Quantity</div>
+            <div className="details-value">{getField(record.fields, 32)}</div>
+          </div>
+
+          <div className="details-item">
+            <div className="details-label">Invoice Number</div>
+            <div className="details-value">{getField(record.fields, 18)}</div>
+          </div>
+
+          <div className="details-item">
+            <div className="details-label">Arrival Date</div>
+            <div className="details-value">{getField(record.fields, 10)}</div>
+          </div>
         </div>
       </div>
     </div>

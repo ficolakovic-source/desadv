@@ -1,3 +1,6 @@
+/* =========================
+   Global / Theme (App-wide)
+   ========================= */
 :root {
   --bg: #0b1220;
   --panel: #0f1b2d;
@@ -14,6 +17,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font-family: Inter, system-ui, Arial, sans-serif;
@@ -25,12 +29,10 @@ a {
   color: inherit;
 }
 
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 18px;
-}
-
+/* =========================
+   Reusable UI (Cards / Text)
+   ========================= */
+/* Used in: Overview.jsx, Details.jsx, Upload.jsx (general UI) */
 .card {
   background: linear-gradient(180deg, var(--panel), var(--panel2));
   border: 1px solid var(--border);
@@ -38,21 +40,125 @@ a {
   padding: 16px;
   box-shadow: var(--shadow);
 }
+
 .h1 {
   font-size: 22px;
   margin: 0 0 12px;
 }
+
 .sub {
   color: var(--muted);
   font-size: 13px;
 }
 
+/* Used in: Overview.jsx, Details.jsx */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Used in: Overview.jsx */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Used in: Overview.jsx (badges / KPIs) */
+.kpi {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Used in: Overview.jsx + Details.jsx (No Data display) */
+.no-data {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* =========================
+   Buttons / Inputs (Global)
+   ========================= */
+/* Used in: Overview.jsx, Details.jsx, Upload.jsx */
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--t),
+    filter var(--t),
+    opacity var(--t);
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+/* =========================
+   Layout.jsx / App Shell
+   ========================= */
+/* Used in: Layout.jsx (overall app frame) */
+.pageShell {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 18px;
+}
+
+/* Used in: Layout.jsx (shell wrapper) */
+.appShell {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Used in: Layout.jsx (main area) */
+.mainContent {
+  flex: 1;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* =========================
+   Overview.jsx (Table styles)
+   ========================= */
+/* Used in: Overview.jsx */
 .tableWrap {
   overflow: auto;
   border-radius: 14px;
   border: 1px solid var(--border);
 }
 
+/* Used in: Overview.jsx */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -83,83 +189,24 @@ a {
   background: rgba(79, 140, 255, 0.1);
 }
 
-.topbar {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.kpi {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  background: var(--accent);
-  color: #fff;
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform var(--t),
-    filter var(--t),
-    opacity var(--t);
-}
-.btn:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.btn.secondary {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 12px;
-  padding: 10px 12px;
-  outline: none;
-}
-
-.pageShell {
-  max-width: 1200px;
-  margin: 40px auto 0;
-}
-
+/* Used in: Overview.jsx (table card wrapper) */
 .tableCard {
   padding: 0;
 }
 
+/* Used in: Overview.jsx (table header - if you keep it) */
 .tableHeader {
   padding: 16px;
   border-bottom: 1px solid var(--border);
 }
 
+/* Used in: Overview.jsx (table scroll area) */
 .tableBody {
   height: 560px;
   overflow: auto;
 }
+
+/* Sticky header tweak */
 .table th {
   position: sticky;
   top: 0;
@@ -168,18 +215,10 @@ a {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* ===== App shell ===== */
-.appShell {
-  min-height: 100vh;
-  display: flex;
-}
-
-.mainContent {
-  flex: 1;
-  padding-left: 0;
-}
-
-/* ===== Sidebar (auto-hide) ===== */
+/* =========================
+   Sidebar.jsx / Layout (Auto-hide Sidebar)
+   ========================= */
+/* Used in: Sidebar / Layout */
 .sbEdge {
   position: fixed;
   left: 0;
@@ -229,23 +268,33 @@ a {
   color: var(--muted);
 }
 
+.sidebarPad {
+  height: 24px;
+}
+
+/* Sidebar navigation (icons + links) */
 .sidebarNav {
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  text-decoration: none;
   color: var(--text);
+  text-decoration: none;
   border: 1px solid transparent;
+  transition: all 0.2s ease;
 }
 
 .navItem:hover {
-  background: rgba(79, 140, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: #4f8cff;
   border-color: rgba(79, 140, 255, 0.18);
 }
 
@@ -254,15 +303,30 @@ a {
   border-color: rgba(79, 140, 255, 0.35);
 }
 
-.sidebarPad {
+.navIcon {
+  width: 24px;
   height: 24px;
+  margin-right: 12px;
+  vertical-align: middle;
+  stroke: #fff;
+  transition: stroke 0.3s ease;
+  fill: none !important;
 }
 
+.navItem:hover .navIcon,
+a:hover .navIcon {
+  stroke: #4f8cff;
+}
+
+/* =========================
+   Upload.jsx (Centered card + Dropzone)
+   ========================= */
+/* Used in: Upload.jsx */
 .centerWrap {
-  min-height: calc(100vh - 32px);
+  min-height: 100%;
   display: grid;
-  place-items: start center; /* vrh + centar */
-  padding-top: 40px;
+  place-items: center;
+  padding: 0 18px;
 }
 
 .uploadCard {
@@ -293,6 +357,7 @@ a {
   font-size: 18px;
   line-height: 1;
 }
+
 .closeX:hover {
   background: rgba(255, 255, 255, 0.06);
 }
@@ -333,6 +398,7 @@ a {
   font-size: 13px;
   opacity: 0.9;
 }
+
 .linkish {
   color: var(--accent);
   text-decoration: underline;
@@ -345,6 +411,7 @@ a {
   display: grid;
   gap: 8px;
 }
+
 .fileItem {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -354,14 +421,17 @@ a {
   border-radius: 12px;
   padding: 10px 12px;
 }
+
 .fileMeta {
   display: grid;
   gap: 2px;
 }
+
 .fileName {
   font-size: 14px;
   font-weight: 600;
 }
+
 .fileSize {
   font-size: 12px;
 }
@@ -378,27 +448,56 @@ a {
   align-items: center;
   justify-content: center;
 }
+
 .removeBtn:hover {
   background: rgba(255, 255, 255, 0.06);
 }
-.sidebarNav {
+
+/* =========================
+   Details.jsx (Simple Grid)
+   ========================= */
+/* Used in: Details.jsx */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* On wide screens show 3 columns */
+@media (min-width: 1100px) {
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* One "tile" */
+.details-item {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
-.navItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  color: var(--text);
-  text-decoration: none;
-  transition: all 0.2s ease;
+.details-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
-.navItem:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #4f8cff; /* plava boja za tekst */
+.details-label {
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  opacity: 0.7;
+}
+
+.details-value {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
 }
